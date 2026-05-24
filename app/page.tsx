@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Reveal from "./components/Reveal";
 
+const workPhotos = [
+  { src: "/work-1.jpg", alt: "Highlights and color by Parisa Mousavi" },
+  { src: "/work-2.jpg", alt: "Blowout and styling by Parisa Mousavi" },
+  { src: "/work-3.jpg", alt: "Sleek blunt cut by Parisa Mousavi" },
+];
+
 const services = [
   {
     name: "Haircuts",
@@ -175,6 +181,46 @@ export default function Home() {
             <span>389 Borden Ave</span>
             <span className="hidden md:inline">★★★★★ on Google</span>
             <span>+1 (416) 700-3096</span>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Work proof — small image strip below hero */}
+      <section aria-label="Recent work" className="pb-16 md:pb-24">
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal
+            as="div"
+            stagger
+            className="grid grid-cols-3 gap-3 md:gap-4"
+          >
+            {workPhotos.map((p) => (
+              <figure
+                key={p.src}
+                className="relative overflow-hidden rounded-xl aspect-[4/5]"
+              >
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  fill
+                  sizes="(min-width: 768px) 240px, 33vw"
+                  className="object-cover"
+                />
+              </figure>
+            ))}
+          </Reveal>
+          <Reveal
+            delay={200}
+            className="mt-6 flex items-center justify-between text-[10px] tracking-[0.28em] uppercase text-taupe/80"
+          >
+            <span>Recent work</span>
+            <a
+              href="https://www.instagram.com/parisa_hairstyler/"
+              target="_blank"
+              rel="noreferrer"
+              className="nav-link"
+            >
+              More on Instagram →
+            </a>
           </Reveal>
         </div>
       </section>
