@@ -367,9 +367,9 @@ export default function Home() {
                 Hours
               </dt>
               <dd className="leading-relaxed">
-                Mon – Sat
+                Open daily
                 <br />
-                By appointment
+                Call to book
               </dd>
             </div>
             <div>
